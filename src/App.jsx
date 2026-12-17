@@ -1,19 +1,19 @@
-import React from 'react';
-import {Projects, Hero, Timeline, Footer} from './components';
+import { LanguageProvider } from './i18n/LanguageContext';
+import { Navbar, Hero, Experience, Education, Projects, Skills, Footer } from './components';
 
-const App = () => {
-    return (
-        <>
-            <Hero/>
-            <main>
-                {/* Seccion de timeline */}
-                <Timeline/>
-                {/* Seccion de proyectos */}
-                <Projects/>
-            </main>
-            <Footer/>
-        </>
-    );
-};
+const App = () => (
+    <LanguageProvider>
+        <div className="misty-backdrop" aria-hidden="true" />
+        <Navbar />
+        <Hero />
+        <main>
+            <Experience />
+            <Projects />
+            <Skills />
+            <Education />
+        </main>
+        <Footer />
+    </LanguageProvider>
+);
 
 export default App;
