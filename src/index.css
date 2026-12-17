@@ -1,3 +1,287 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * Tokens tomados del sistema de diseño Misty (taoreta-ed/misty, Fase 1 · Modo Claro).
+ * Fuente: packages/tokens/src/{primitive,semantic}/*.json
+ */
+:root {
+  /* Cristal */
+  --misty-glass-rgb: 255, 255, 255;
+  --misty-glass-opacity-base: 0.5;
+  --misty-glass-blur: 4px;
+  --misty-glass-saturate: 145%;
+  --misty-glass-specular-opacity: 0;
+  --misty-glass-border-opacity: 0.55;
+  --misty-glass-shadow-strength: 0.4;
+
+  /* Radios */
+  --misty-radius-sm: 3px;
+  --misty-radius-md: 4px;
+  --misty-radius-lg: 8px;
+  --misty-radius-pill: 9999px;
+
+  /* Acento Iris */
+  --misty-accent-base: #5b5ce6;
+  --misty-accent-hover: #4a4bd4;
+  --misty-accent-active: #3d3ec0;
+  --misty-accent-rgb: 91, 92, 230;
+
+  /* Texto */
+  --misty-text-primary: #0f172a;
+  --misty-text-secondary: #334155;
+  --misty-text-muted: #64748b;
+  --misty-text-on-accent: #ffffff;
+
+  /* Movimiento */
+  --misty-motion-duration-fast: 120ms;
+  --misty-motion-duration-normal: 220ms;
+  --misty-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Elevación (ambient / contact) */
+  --misty-elevation-1-ambient: 0 2px 8px rgba(15, 23, 42, calc(0.08 * var(--misty-glass-shadow-strength)));
+  --misty-elevation-1-contact: 0 1px 2px rgba(15, 23, 42, calc(0.06 * var(--misty-glass-shadow-strength)));
+  --misty-elevation-2-ambient: 0 8px 24px rgba(15, 23, 42, calc(0.12 * var(--misty-glass-shadow-strength)));
+  --misty-elevation-2-contact: 0 2px 6px rgba(15, 23, 42, calc(0.08 * var(--misty-glass-shadow-strength)));
+  --misty-elevation-3-ambient: 0 18px 42px rgba(15, 23, 42, calc(0.16 * var(--misty-glass-shadow-strength)));
+  --misty-elevation-3-contact: 0 4px 10px rgba(15, 23, 42, calc(0.1 * var(--misty-glass-shadow-strength)));
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    color: var(--misty-text-primary);
+    background: #eef2ff;
+  }
+
+  ::selection {
+    background: rgba(var(--misty-accent-rgb), 0.22);
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(var(--misty-accent-rgb), 0.3);
+    border-radius: var(--misty-radius-md);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0ms !important;
+      animation-duration: 0ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Fondo "Misty Sky" (apps/lab/src/lab.css) */
+  .misty-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.55) 0%, transparent 45%),
+      radial-gradient(circle at 82% 20%, rgba(129, 140, 248, 0.45) 0%, transparent 48%),
+      radial-gradient(circle at 60% 82%, rgba(14, 165, 233, 0.35) 0%, transparent 50%),
+      linear-gradient(135deg, #dbeafe 0%, #e0f2fe 48%, #eef2ff 100%);
+  }
+
+  /* Superficies de cristal (glassSurfaceRules en packages/web/src/styles/shared.js) */
+  .glass-1,
+  .glass-2,
+  .glass-3 {
+    -webkit-backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
+    backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
+    border: 1px solid rgba(255, 255, 255, var(--misty-glass-border-opacity));
+    border-radius: var(--misty-radius-md);
+  }
+
+  .glass-1 {
+    background: rgba(var(--misty-glass-rgb), max(0.3, calc(var(--misty-glass-opacity-base) - 0.1)));
+    box-shadow:
+      var(--misty-elevation-1-ambient),
+      var(--misty-elevation-1-contact),
+      0 0 0 1px rgba(15, 23, 42, 0.06);
+  }
+
+  .glass-2 {
+    background: rgba(var(--misty-glass-rgb), max(0.3, calc(var(--misty-glass-opacity-base) - 0.1)));
+    box-shadow:
+      var(--misty-elevation-2-ambient),
+      var(--misty-elevation-2-contact),
+      0 0 0 1px rgba(15, 23, 42, 0.06);
+  }
+
+  .glass-3 {
+    background: rgba(var(--misty-glass-rgb), var(--misty-glass-opacity-base));
+    box-shadow:
+      var(--misty-elevation-3-ambient),
+      var(--misty-elevation-3-contact),
+      0 0 0 1px rgba(15, 23, 42, 0.06);
+  }
+
+  .glass-interactive {
+    transition:
+      transform var(--misty-motion-duration-normal) var(--misty-motion-easing-standard),
+      box-shadow var(--misty-motion-duration-normal) var(--misty-motion-easing-standard);
+  }
+
+  .glass-interactive:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      var(--misty-elevation-2-ambient),
+      var(--misty-elevation-2-contact),
+      0 0 0 1px rgba(15, 23, 42, 0.08);
+  }
+
+  /* Botones (packages/web/src/components/misty-button.js) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 38px;
+    padding: 0 1rem;
+    border-radius: var(--misty-radius-lg);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
+    backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
+    transition:
+      transform var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
+      background var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
+      border-color var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
+      box-shadow var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
+      color var(--misty-motion-duration-fast) var(--misty-motion-easing-standard);
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .btn-sm {
+    height: 30px;
+    padding: 0 0.75rem;
+    font-size: 12px;
+  }
+
+  .btn-primary {
+    color: color-mix(in srgb, var(--misty-accent-base) 78%, #0f172a);
+    background: rgba(var(--misty-accent-rgb), 0.16);
+    border: 1px solid rgba(var(--misty-accent-rgb), 0.3);
+    box-shadow: 0 0 0 1px rgba(var(--misty-accent-rgb), 0.06);
+  }
+
+  .btn-primary:hover {
+    background: rgba(var(--misty-accent-rgb), 0.24);
+    border-color: rgba(var(--misty-accent-rgb), 0.42);
+    box-shadow: 0 0 0 1px rgba(var(--misty-accent-rgb), 0.1);
+  }
+
+  .btn-glass {
+    color: var(--misty-text-primary);
+    background: rgba(var(--misty-glass-rgb), max(0.35, calc(var(--misty-glass-opacity-base) - 0.15)));
+    border: 1px solid rgba(255, 255, 255, calc(var(--misty-glass-border-opacity) * 0.7));
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.06);
+  }
+
+  .btn-glass:hover {
+    background: rgba(var(--misty-glass-rgb), min(0.75, calc(var(--misty-glass-opacity-base) + 0.08)));
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.1);
+  }
+
+  .btn-ghost {
+    color: var(--misty-text-secondary);
+    background: transparent;
+    border: 1px solid transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .btn-ghost:hover {
+    color: var(--misty-text-primary);
+    background: rgba(var(--misty-glass-rgb), 0.35);
+    border-color: rgba(255, 255, 255, calc(var(--misty-glass-border-opacity) * 0.7));
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.05);
+  }
+
+  .btn-ghost[aria-current='true'],
+  .btn-ghost[aria-pressed='true'] {
+    color: color-mix(in srgb, var(--misty-accent-base) 78%, #0f172a);
+    background: rgba(var(--misty-accent-rgb), 0.12);
+    border-color: rgba(var(--misty-accent-rgb), 0.24);
+  }
+
+  /* Badges (packages/web/src/components/misty-badge.js) */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: var(--misty-radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    white-space: nowrap;
+    color: var(--misty-text-secondary);
+    background: rgba(var(--misty-glass-rgb), var(--misty-glass-opacity-base));
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, calc(0.08 * var(--misty-glass-shadow-strength)));
+  }
+
+  .badge-accent {
+    color: color-mix(in srgb, var(--misty-accent-base) 78%, #0f172a);
+    background: rgba(var(--misty-accent-rgb), 0.16);
+    border-color: rgba(var(--misty-accent-rgb), 0.3);
+  }
+
+  .badge-success {
+    color: #065f46;
+    background: rgba(15, 157, 88, 0.16);
+    border-color: rgba(15, 157, 88, 0.3);
+  }
+
+  /* Tipografía de sección */
+  .section-title {
+    @apply text-2xl font-semibold tracking-tight sm:text-3xl;
+    color: var(--misty-text-primary);
+  }
+
+  .section-kicker {
+    @apply text-xs font-semibold uppercase tracking-wider;
+    color: color-mix(in srgb, var(--misty-accent-base) 78%, #0f172a);
+  }
+
+  .text-secondary {
+    color: var(--misty-text-secondary);
+  }
+
+  .text-muted {
+    color: var(--misty-text-muted);
+  }
+
+  .text-accent {
+    color: color-mix(in srgb, var(--misty-accent-base) 78%, #0f172a);
+  }
+}

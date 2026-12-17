@@ -1,72 +1,58 @@
-//Esta sección será la tarjeta donde se mostrará mi nombre, la descripción y el contacto
+import GithubOriginal from 'devicons-react/icons/GithubOriginal';
+import LinkedinPlain from 'devicons-react/icons/LinkedinPlain';
+import { useLang } from '../i18n/LanguageContext';
 
-import {EnvelopeIcon, ClipboardIcon} from '@heroicons/react/24/solid';
-import {useState} from 'react';
-import IconWithTooltip from "./IconWithTooltip";
-import { Html5Plain, Css3Plain, JavascriptOriginal, CPlain, MysqlOriginal, JavaPlain, NodejsPlain, GithubOriginal, PythonPlain} from 'devicons-react';
+const LINKS = {
+    linkedin: 'https://www.linkedin.com/in/taoreta-ed/',
+    github: 'https://github.com/taoreta-ed',
+};
 
 const Hero = () => {
-    const [copied, setCopied] = useState(false);
+    const { t } = useLang();
+    const { hero } = t;
 
-    //Funcion para copiar el correo al portapapeles
-    const handleCopyEmail= () => {
-        navigator.clipboard.writeText("taoreta@example.com")
-            .then(() => {
-                setCopied(true); //Muestra Copiado!
-                setTimeout(() => setCopied(false), 2000); //Vuelve a ocultar el mensaje  
-            })
-            .catch(err => console.error("Error al copiar: ",err));
-    }
+    return (
+        <header id="about" className="px-4 pb-6 pt-10 sm:pt-16">
+            <div className="glass-3 mx-auto grid w-full max-w-5xl items-center gap-8 p-6 sm:p-10 md:grid-cols-[1fr_auto]">
+                <div className="order-2 md:order-1">
+                    <p className="section-kicker mb-3">{hero.kicker}</p>
+                    <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">{hero.name}</h1>
+                    <p className="text-accent mt-3 text-base font-medium sm:text-lg">{hero.role}</p>
+                    <p className="text-secondary mt-5 max-w-2xl text-[15px] leading-relaxed">{hero.summary}</p>
 
-    return(
-        <header className="flex justify-center items-center px-4 py-10 bg-black">
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                        {hero.interests.map((interest) => (
+                            <li key={interest} className="badge badge-accent">
+                                {interest}
+                            </li>
+                        ))}
+                    </ul>
 
-            <div className="flex max-w-6xl w-full justify-center items-center">
-                {/* Seccion de texto */}
-                <div className="flex-1 max-w-lg">
-                    <h1 className="text-4xl text-zinc-100 font-bold mb-2">Eduardo Castro</h1>
-                    <h2 className="text-xl text-zinc-100 mb-2">Estudiante de sistemas computaciones - IPN</h2>
-                    <p className="text-zinc-200 mb-4">Apasionado por crear soluciones tecnológicas eficientes y sostenibles. Enfocado en la
-                    optimización, resolución de problemas y calidad, con un enfoque colaborativo. Proactivo y orientado al crecimiento constante.</p>
-
-                    {/*Etquetas de habilidades*/}
-                    <div className="flex flex-wrap gap-2 mb-6">
-                        <IconWithTooltip IconComponent={Html5Plain} title="HTML5" />
-                        <IconWithTooltip IconComponent={Css3Plain} title="CSS3" />
-                        <IconWithTooltip IconComponent={JavascriptOriginal} title="JavaScript" />
-                        <IconWithTooltip IconComponent={CPlain} title="C" />
-                        <IconWithTooltip IconComponent={MysqlOriginal} title="MySQL" />
-                        <IconWithTooltip IconComponent={JavaPlain} title="Java" />
-                        <IconWithTooltip IconComponent={NodejsPlain} title="Node.js" />
-                        <IconWithTooltip IconComponent={PythonPlain} title="Python" />
-                    </div>
-                    
-                    {/*Boton de mail dividido en dos partes*/}
-                    <div className="flex items-center">
-                        {/*Boton de mail*/}
-                        <a href="mailto:taoreta@example.com" className="flex items-center bg-indigo-400 text-zinc-900 px-4 py-2 rounded-l-md hover:bg-indigo-400/50 transition duration-300 h-10">
-                            <EnvelopeIcon className="h-5 w-5"/></a>
-                        {/*Boton de copiar correo*/}
-                        <button onClick={handleCopyEmail} className="flex items-center bg-zinc-900 text-indigo-400 px-4 py-2 rounded-r-md hover:bg-zinc-900/50 transition duration-300 h-10">
-                            <ClipboardIcon className="h-5 w-5 mr-2"/>{copied ? "Copiado!" : "taoreta@example.com"}
-                        </button>
-                        {/*Boton de GitHub*/}
-                        <a href="https://github.com/taoreta-ed" target='_blank' rel="noopener noreferrer" className="flex items-center bg-indigo-400 px-4 py-2 rounded-md h-10 ml-2 hover:bg-indigo-400/50 transition duration-300">
-                            <GithubOriginal/>
+                    <div className="mt-7 flex flex-wrap gap-3">
+                        <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                            <LinkedinPlain size={16} aria-hidden="true" />
+                            {hero.cta.linkedin}
+                        </a>
+                        <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="btn btn-glass">
+                            <GithubOriginal size={16} aria-hidden="true" />
+                            {hero.cta.github}
                         </a>
                     </div>
                 </div>
-                
-                {/*Seccion de imagen*/} 
-                <div className="flex-1 text-center max-w-xs">
-                    <img
-                        src="./media/Knight.webp"
-                        alt="Foto de perfil"
-                        className="w-64 h-64 rounded-full mx-auto object-cover"
-                    />
+
+                <div className="order-1 flex justify-center md:order-2">
+                    <div className="glass-1 p-2" style={{ borderRadius: 'var(--misty-radius-lg)' }}>
+                        <img
+                            src={`${import.meta.env.BASE_URL}media/Knight.webp`}
+                            alt={hero.avatarAlt}
+                            width="224"
+                            height="224"
+                            className="h-40 w-40 object-cover sm:h-56 sm:w-56"
+                            style={{ borderRadius: 'var(--misty-radius-md)' }}
+                        />
+                    </div>
                 </div>
             </div>
-
         </header>
     );
 };

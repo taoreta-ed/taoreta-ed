@@ -1,0 +1,141 @@
+const en = {
+  meta: {
+    title: 'Eduardo Hernández Castro · Computer Systems Engineering',
+    description:
+      'Portfolio of Eduardo Hernández Castro, Computer Systems Engineering student at IPN ESCOM interested in backend, product development and data analysis.',
+  },
+  nav: {
+    about: 'About',
+    experience: 'Experience',
+    projects: 'Projects',
+    skills: 'Skills',
+    languageLabel: 'Language',
+  },
+  hero: {
+    kicker: 'Hi, I’m Taoreta',
+    name: 'Eduardo Hernández Castro',
+    role: 'Computer Systems Engineering student · IPN ESCOM',
+    summary:
+      'Interested in backend development, product development and data analysis. I enjoy solving problems and building efficient, maintainable software. Over a year teaching programming to audiences of very different ages while balancing coursework and social service: a context that has required adapting quickly, learning independently and sustaining pace under pressure.',
+    interests: ['Backend', 'Product', 'Data analysis'],
+    avatarAlt: 'Profile illustration of a knight',
+    cta: {
+      linkedin: 'LinkedIn',
+      github: 'GitHub',
+    },
+  },
+  experience: {
+    kicker: 'Career',
+    title: 'Professional experience',
+    present: 'Present',
+    items: [
+      {
+        company: 'Algorithmics Satélite / Goku Lab',
+        role: 'Programming & Game Design Instructor',
+        period: 'April 2025 – Present',
+        tags: ['Python', 'Scratch', 'Roblox Studio', 'Unity', 'Claude Code'],
+        bullets: [
+          'Teach programming fundamentals in Python, visual programming with Scratch, and game design with Roblox Studio and Unity to over 20 students ranging from 12-year-olds to adults over 40, adapting methodology and pace to each group.',
+          'Graduated approximately 10 students through complete course tracks.',
+          'Design teaching materials (slide decks, exercise workbooks and instructor guides) with Claude Code: I define the objective, scope and approach for each piece, then review and correct the output before using it in class.',
+          'Also taught physics and digital design fundamentals, and designed and delivered a summer programming course for younger children.',
+          'Manage scheduling, lesson planning and content delivery across multiple concurrent groups.',
+        ],
+      },
+      {
+        company: 'Dirección de Egresados y Servicio Social (DESS), IPN',
+        role: 'Administrative & Systems Support — Social Service',
+        period: 'November 2025 – July 2026',
+        tags: ['Institutional platform', 'Documentation', 'Training'],
+        bullets: [
+          'Administered IPN’s institutional Social Service platform, updating status and records for student participants and host organizations.',
+          'Handled intake, review, delivery, organization and secure storage of institutional documentation.',
+          'Served as direct point of contact for students and school administrators, resolving procedural inquiries about social service status in person and by email.',
+          'Trained 4 incoming team members on the institutional platform, document intake and delivery procedures, and file organization.',
+        ],
+      },
+    ],
+  },
+  education: {
+    kicker: 'Education',
+    title: 'Education',
+    items: [
+      {
+        school: 'Instituto Politécnico Nacional — ESCOM',
+        degree: 'B.Sc. in Computer Systems Engineering',
+        status: 'Coursework ends January 2027',
+      },
+      {
+        school: 'IPN — CECyT #9 “Juan de Dios Bátiz”',
+        degree: 'Programming Technician',
+        status: 'Graduated',
+      },
+    ],
+  },
+  projects: {
+    kicker: 'Work',
+    title: 'Projects',
+    viewRepo: 'View repository',
+    items: [
+      {
+        id: 'misty',
+        title: 'Misty Design System',
+        description:
+          'Technology-agnostic design system that blends light frosted glass (inspired by Windows 7 Aero) with subtle elevation hierarchy (inspired by Material Design). Tokens in W3C DTCG JSON compiled with Style Dictionary, dependency-free Web Components and an interactive visual lab with live calibration.',
+        highlights: ['Design tokens', 'Web Components', 'pnpm monorepo', 'Docs-as-code'],
+        tech: ['JavaScript', 'HTML', 'CSS', 'Vite'],
+        url: 'https://github.com/taoreta-ed/misty',
+      },
+      {
+        id: 'portfolio',
+        title: 'Personal portfolio',
+        description:
+          'This site. A bilingual single-page portfolio built with React and Tailwind CSS that applies the Misty visual identity: frosted glass surfaces, Iris accent and gentle motion. Deployed to GitHub Pages with GitHub Actions.',
+        highlights: ['Bilingual ES/EN', 'Misty identity', 'CI deploy'],
+        tech: ['React', 'Tailwind', 'Vite', 'JavaScript'],
+        url: 'https://github.com/taoreta-ed/taoreta-ed',
+      },
+    ],
+  },
+  skills: {
+    kicker: 'Toolbox',
+    title: 'Skills',
+    groups: {
+      languages: 'Languages',
+      backend: 'Backend & data',
+      tools: 'Tools',
+      cloud: 'Cloud & methodologies',
+    },
+    items: {
+      dataModeling: 'Data modeling & normalization',
+      orms: 'ORMs',
+      gcp: 'Google Cloud (certified)',
+      azure: 'Azure (basic)',
+      agile: 'Agile / SCRUM',
+    },
+  },
+  certification: {
+    kicker: 'Credentials',
+    title: 'Certification',
+    name: 'Google Cloud Computing Foundations',
+    modules: [
+      'Cloud Computing Fundamentals',
+      'Infrastructure',
+      'Networking & Security',
+      'Data, ML & AI',
+    ],
+  },
+  languages: {
+    title: 'Spoken languages',
+    items: [
+      { name: 'Spanish', level: 'Native' },
+      { name: 'English', level: 'B2' },
+    ],
+  },
+  footer: {
+    builtWith: 'Built with React, Tailwind and the Misty design system.',
+    source: 'Source code',
+  },
+};
+
+export default en;
