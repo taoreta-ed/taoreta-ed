@@ -16,7 +16,7 @@ const es = {
     name: 'Eduardo Hernández Castro',
     role: 'Estudiante de Ingeniería en Sistemas Computacionales · IPN ESCOM',
     summary:
-      'Me interesan el desarrollo backend, el desarrollo de producto y el análisis de datos. Disfruto resolver problemas y construir software eficiente y mantenible. Llevo más de un año enseñando programación a públicos de edades muy distintas mientras combino la carrera y el servicio social: un contexto que me ha exigido adaptarme rápido, aprender de forma autónoma y sostener el ritmo bajo presión.',
+      'Estudiante de Ingeniería en Sistemas Computacionales con interés en desarrollo backend, desarrollo de producto y análisis de datos. Disfruto resolver problemas y construir software eficiente y mantenible. Más de un año impartiendo clases de programación a públicos de edades muy distintas.',
     interests: ['Backend', 'Producto', 'Análisis de datos'],
     avatarAlt: 'Ilustración de perfil de un caballero',
     cta: {
@@ -30,16 +30,27 @@ const es = {
     present: 'Actualidad',
     items: [
       {
+        company: 'MAYia Inteligencia Artificial',
+        role: 'Full-Stack & Applied AI Engineer',
+        period: 'Noviembre 2026 – Actualidad',
+        tags: ['Ollama', 'Qwen', 'IA local', 'Arquitectura', 'Documentación'],
+        bullets: [
+          'Lidero el desarrollo técnico, la arquitectura y la transición de demos y prototipos con IA a plataformas de software mantenibles y listas para producción.',
+          'Desarrollé una demo de asistente de IA con modelos locales (Ollama, Qwen) que responde consultas con salida JSON validada, ejecutándose en una GPU de 8 GB.',
+          'Documento proyectos con requerimientos, casos de uso, flujos y diagramas de clases.',
+        ],
+      },
+      {
         company: 'Algorithmics Satélite / Goku Lab',
         role: 'Instructor de Programación y Diseño de Videojuegos',
-        period: 'Abril 2025 – Actualidad',
-        tags: ['Python', 'Scratch', 'Roblox Studio', 'Unity', 'Claude Code'],
+        period: 'Abril 2025 – Diciembre 2026',
+        tags: ['Python', 'Scratch', 'Unity', 'Claude Code'],
         bullets: [
-          'Enseño fundamentos de programación en Python, programación visual con Scratch y diseño de videojuegos con Roblox Studio y Unity a más de 20 estudiantes, desde niños de 12 años hasta adultos de más de 40, adaptando la metodología y el ritmo a cada grupo.',
-          'Aproximadamente 10 estudiantes han completado conmigo rutas de curso completas.',
-          'Diseño materiales didácticos (presentaciones, cuadernos de ejercicios y guías para instructores) con Claude Code: defino el objetivo, el alcance y el enfoque de cada pieza, y reviso y corrijo el resultado antes de usarlo en clase.',
-          'También impartí fundamentos de física y diseño digital, y diseñé e impartí un curso de verano de programación para niños más pequeños.',
-          'Gestiono horarios, planeación de clases y entrega de contenidos para varios grupos simultáneos.',
+          'Impartí fundamentos de programación con Python, programación visual con Scratch y diseño de videojuegos con Unity a más de 20 alumnos, desde los 12 años hasta adultos mayores de 40, adaptando la metodología y el ritmo a cada grupo.',
+          'Gradué a más de 15 alumnos de trayectorias completas de curso.',
+          'Diseñé material didáctico (presentaciones, cuadernillos de ejercicios y guías de profesor) con apoyo de Claude Code: definía el objetivo, el alcance y el enfoque de cada pieza, y revisaba y corregía el resultado antes de usarlo en clase.',
+          'Impartí además clases de física y fundamentos de diseño digital, y diseñé e impartí un curso de verano de programación para niños de menor edad.',
+          'Administré horarios, planeación de clases y entrega de contenido para varios grupos simultáneos.',
         ],
       },
       {
@@ -48,10 +59,10 @@ const es = {
         period: 'Noviembre 2025 – Julio 2026',
         tags: ['Plataforma institucional', 'Documentación', 'Capacitación'],
         bullets: [
-          'Administré la plataforma institucional de Servicio Social del IPN, actualizando estatus y registros de estudiantes y organizaciones receptoras.',
-          'Me encargué de la recepción, revisión, entrega, organización y resguardo seguro de documentación institucional.',
-          'Fui punto de contacto directo para estudiantes y responsables de las escuelas, resolviendo dudas sobre trámites y estatus del servicio social en persona y por correo.',
-          'Capacité a 4 nuevos integrantes del equipo en el uso de la plataforma, los procedimientos de recepción y entrega de documentos y la organización de archivos.',
+          'Administré la plataforma institucional de Servicio Social del IPN, actualizando estatus y datos de prestadores y prestatarias.',
+          'Gestioné recepción, revisión, entrega, organización y resguardo de documentación institucional.',
+          'Fui punto de contacto directo con alumnos y personal administrativo, resolviendo dudas sobre su situación de servicio social por vía presencial y por correo electrónico.',
+          'Capacité a 4 compañeros de nuevo ingreso en el uso del sistema institucional, los procedimientos de recepción y entrega de archivos, y la organización documental.',
         ],
       },
     ],
@@ -68,7 +79,7 @@ const es = {
       {
         school: 'IPN — CECyT #9 “Juan de Dios Bátiz”',
         degree: 'Técnico en Programación',
-        status: 'Egresado',
+        status: 'Concluido',
       },
     ],
   },
@@ -104,14 +115,17 @@ const es = {
       languages: 'Lenguajes',
       backend: 'Backend y datos',
       tools: 'Herramientas',
-      cloud: 'Cloud y metodologías',
+      ai: 'IA',
+      cloud: 'Nube y metodologías',
     },
     items: {
       dataModeling: 'Modelado y normalización de datos',
       orms: 'ORMs',
       gcp: 'Google Cloud (certificado)',
       azure: 'Azure (básico)',
-      agile: 'Agile / SCRUM',
+      agile: 'Metodologías ágiles / SCRUM',
+      localModels: 'Modelos locales con Ollama',
+      validatedJson: 'Salidas JSON validadas',
     },
   },
   certification: {

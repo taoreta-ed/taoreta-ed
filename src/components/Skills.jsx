@@ -21,8 +21,14 @@ const Skills = () => {
     return (
         <Section id="skills" kicker={skills.kicker} title={skills.title}>
             <div className="grid gap-4 md:grid-cols-2">
-                {skillGroups.map((group) => (
-                    <misty-surface key={group.id} elevation="1" padding="lg">
+                {skillGroups.map((group, index) => (
+                    <misty-surface
+                        key={group.id}
+                        elevation="1"
+                        padding="lg"
+                        // Con un número impar de grupos, el último ocupa todo el ancho
+                        class={skillGroups.length % 2 === 1 && index === skillGroups.length - 1 ? 'md:col-span-2' : undefined}
+                    >
                         <article>
                             <GroupTitle>{skills.groups[group.id]}</GroupTitle>
                             <ul className="flex flex-wrap gap-2">

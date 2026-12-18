@@ -66,7 +66,11 @@ export const skillGroups = [
   },
   {
     id: 'tools',
-    items: ['Git', 'GitHub', 'GitLab', 'Postman', 'Linux (Ubuntu)', 'Claude Code', 'Flutter', 'Unity', 'Roblox Studio'],
+    items: ['Git', 'GitHub', 'GitLab', 'Postman', 'Linux (Ubuntu)', 'Claude Code', 'Flutter', 'Unity'],
+  },
+  {
+    id: 'ai',
+    items: [{ key: 'localModels' }, { key: 'validatedJson' }],
   },
   {
     id: 'cloud',
