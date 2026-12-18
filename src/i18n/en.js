@@ -16,7 +16,7 @@ const en = {
     name: 'Eduardo Hernández Castro',
     role: 'Computer Systems Engineering student · IPN ESCOM',
     summary:
-      'Interested in backend development, product development and data analysis. I enjoy solving problems and building efficient, maintainable software. Over a year teaching programming to audiences of very different ages while balancing coursework and social service: a context that has required adapting quickly, learning independently and sustaining pace under pressure.',
+      'Computer Systems Engineering student interested in backend development, product development and data analysis. I enjoy solving problems and building efficient, maintainable software. Over a year teaching programming to audiences of very different ages.',
     interests: ['Backend', 'Product', 'Data analysis'],
     avatarAlt: 'Profile illustration of a knight',
     cta: {
@@ -30,16 +30,27 @@ const en = {
     present: 'Present',
     items: [
       {
+        company: 'MAYia Inteligencia Artificial',
+        role: 'Full-Stack & Applied AI Engineer',
+        period: 'November 2026 – Present',
+        tags: ['Ollama', 'Qwen', 'Local AI', 'Architecture', 'Documentation'],
+        bullets: [
+          'Lead the technical development, architecture, and transition of AI-powered demos and prototypes into maintainable, production-ready software platforms.',
+          'Built a demo AI assistant with local models (Ollama, Qwen) that answers queries with validated JSON output, running on an 8 GB GPU.',
+          'Document projects with requirements, use cases, flows and class diagrams.',
+        ],
+      },
+      {
         company: 'Algorithmics Satélite / Goku Lab',
         role: 'Programming & Game Design Instructor',
-        period: 'April 2025 – Present',
-        tags: ['Python', 'Scratch', 'Roblox Studio', 'Unity', 'Claude Code'],
+        period: 'April 2025 – December 2026',
+        tags: ['Python', 'Scratch', 'Unity', 'Claude Code'],
         bullets: [
-          'Teach programming fundamentals in Python, visual programming with Scratch, and game design with Roblox Studio and Unity to over 20 students ranging from 12-year-olds to adults over 40, adapting methodology and pace to each group.',
-          'Graduated approximately 10 students through complete course tracks.',
-          'Design teaching materials (slide decks, exercise workbooks and instructor guides) with Claude Code: I define the objective, scope and approach for each piece, then review and correct the output before using it in class.',
+          'Taught programming fundamentals in Python, visual programming with Scratch, and game design with Unity to over 20 students ranging from 12-year-olds to adults over 40, adapting methodology and pace to each group.',
+          'Graduated more than 15 students through complete course tracks.',
+          'Designed teaching materials (slide decks, exercise workbooks and instructor guides) with Claude Code: defined the objective, scope and approach for each piece, then reviewed and corrected the output before using it in class.',
           'Also taught physics and digital design fundamentals, and designed and delivered a summer programming course for younger children.',
-          'Manage scheduling, lesson planning and content delivery across multiple concurrent groups.',
+          'Managed scheduling, lesson planning and content delivery across multiple concurrent groups.',
         ],
       },
       {
@@ -104,6 +115,7 @@ const en = {
       languages: 'Languages',
       backend: 'Backend & data',
       tools: 'Tools',
+      ai: 'AI',
       cloud: 'Cloud & methodologies',
     },
     items: {
@@ -112,6 +124,8 @@ const en = {
       gcp: 'Google Cloud (certified)',
       azure: 'Azure (basic)',
       agile: 'Agile / SCRUM',
+      localModels: 'Local models with Ollama',
+      validatedJson: 'Validated JSON output',
     },
   },
   certification: {
