@@ -81,8 +81,8 @@ const en = {
         id: 'misty',
         title: 'Misty Design System',
         description:
-          'Technology-agnostic design system that blends light frosted glass (inspired by Windows 7 Aero) with subtle elevation hierarchy (inspired by Material Design). Tokens in W3C DTCG JSON compiled with Style Dictionary, dependency-free Web Components and an interactive visual lab with live calibration.',
-        highlights: ['Design tokens', 'Web Components', 'pnpm monorepo', 'Docs-as-code'],
+          'Technology-agnostic design system that blends light frosted glass (inspired by Windows 7 Aero), subtle elevation (inspired by Material Design) and Arco-style layered translucent color: 10-step OKLCH palettes with alpha fills, borders and tints. W3C DTCG tokens compiled with Style Dictionary, form-associated Web Components built with Lit, an automatic WCAG AA contrast check and a visual lab with live calibration. Published on npm as @misty-ds.',
+        highlights: ['Design tokens', 'Web Components (Lit)', 'WCAG AA', 'npm'],
         tech: ['JavaScript', 'HTML', 'CSS', 'Vite'],
         url: 'https://github.com/taoreta-ed/misty',
       },
@@ -90,8 +90,8 @@ const en = {
         id: 'portfolio',
         title: 'Personal portfolio',
         description:
-          'This site. A bilingual single-page portfolio built with React and Tailwind CSS that applies the Misty visual identity: frosted glass surfaces, Iris accent and gentle motion. Deployed to GitHub Pages with GitHub Actions.',
-        highlights: ['Bilingual ES/EN', 'Misty identity', 'CI deploy'],
+          'This site. A bilingual single-page portfolio built with React and Tailwind CSS on top of Misty, using its tokens, typefaces and components straight from npm. Deployed to GitHub Pages with GitHub Actions.',
+        highlights: ['Bilingual ES/EN', 'Built on Misty', 'CI deploy'],
         tech: ['React', 'Tailwind', 'Vite', 'JavaScript'],
         url: 'https://github.com/taoreta-ed/taoreta-ed',
       },

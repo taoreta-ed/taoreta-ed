@@ -3,50 +3,10 @@
 @tailwind utilities;
 
 /*
- * Tokens tomados del sistema de diseño Misty (taoreta-ed/misty, Fase 1 · Modo Claro).
- * Fuente: packages/tokens/src/{primitive,semantic}/*.json
+ * Las variables --misty-* vienen de @misty-ds/tokens (importado en main.jsx).
+ * Aquí solo vive lo que Misty no ofrece como componente: el fondo, los enlaces
+ * con aspecto de botón y los chips de habilidades. Todo consume tokens semánticos.
  */
-:root {
-  /* Cristal */
-  --misty-glass-rgb: 255, 255, 255;
-  --misty-glass-opacity-base: 0.5;
-  --misty-glass-blur: 4px;
-  --misty-glass-saturate: 145%;
-  --misty-glass-specular-opacity: 0;
-  --misty-glass-border-opacity: 0.55;
-  --misty-glass-shadow-strength: 0.4;
-
-  /* Radios */
-  --misty-radius-sm: 3px;
-  --misty-radius-md: 4px;
-  --misty-radius-lg: 8px;
-  --misty-radius-pill: 9999px;
-
-  /* Acento Iris */
-  --misty-accent-base: #5b5ce6;
-  --misty-accent-hover: #4a4bd4;
-  --misty-accent-active: #3d3ec0;
-  --misty-accent-rgb: 91, 92, 230;
-
-  /* Texto */
-  --misty-text-primary: #0f172a;
-  --misty-text-secondary: #334155;
-  --misty-text-muted: #64748b;
-  --misty-text-on-accent: #ffffff;
-
-  /* Movimiento */
-  --misty-motion-duration-fast: 120ms;
-  --misty-motion-duration-normal: 220ms;
-  --misty-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
-
-  /* Elevación (ambient / contact) */
-  --misty-elevation-1-ambient: 0 2px 8px rgba(15, 23, 42, calc(0.08 * var(--misty-glass-shadow-strength)));
-  --misty-elevation-1-contact: 0 1px 2px rgba(15, 23, 42, calc(0.06 * var(--misty-glass-shadow-strength)));
-  --misty-elevation-2-ambient: 0 8px 24px rgba(15, 23, 42, calc(0.12 * var(--misty-glass-shadow-strength)));
-  --misty-elevation-2-contact: 0 2px 6px rgba(15, 23, 42, calc(0.08 * var(--misty-glass-shadow-strength)));
-  --misty-elevation-3-ambient: 0 18px 42px rgba(15, 23, 42, calc(0.16 * var(--misty-glass-shadow-strength)));
-  --misty-elevation-3-contact: 0 4px 10px rgba(15, 23, 42, calc(0.1 * var(--misty-glass-shadow-strength)));
-}
 
 @layer base {
   html {
@@ -56,36 +16,36 @@
 
   body {
     @apply font-sans antialiased;
-    color: var(--misty-text-primary);
+    color: var(--misty-text-1);
     background: #eef2ff;
   }
 
   ::selection {
-    background: rgba(var(--misty-accent-rgb), 0.22);
+    background: var(--misty-accent-light-3);
   }
 
-  :focus-visible {
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(var(--misty-accent-rgb), 0.3);
-    border-radius: var(--misty-radius-md);
+    box-shadow: 0 0 0 3px var(--misty-focus-ring);
+    border-radius: var(--misty-radius-sm);
+  }
+
+  code {
+    font-family: var(--misty-font-family-mono);
+    font-size: 0.92em;
   }
 
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
-
-    *,
-    *::before,
-    *::after {
-      transition-duration: 0ms !important;
-      animation-duration: 0ms !important;
-    }
   }
 }
 
 @layer components {
-  /* Fondo "Misty Sky" (apps/lab/src/lab.css) */
+  /* Fondo "Misty Sky" (taoreta-ed/misty: apps/lab/src/lab.css) */
   .misty-backdrop {
     position: fixed;
     inset: 0;
@@ -98,190 +58,142 @@
       linear-gradient(135deg, #dbeafe 0%, #e0f2fe 48%, #eef2ff 100%);
   }
 
-  /* Superficies de cristal (glassSurfaceRules en packages/web/src/styles/shared.js) */
-  .glass-1,
-  .glass-2,
-  .glass-3 {
-    -webkit-backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-    backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-    border: 1px solid rgba(255, 255, 255, var(--misty-glass-border-opacity));
-    border-radius: var(--misty-radius-md);
-  }
-
-  .glass-1 {
-    background: rgba(var(--misty-glass-rgb), max(0.3, calc(var(--misty-glass-opacity-base) - 0.1)));
-    box-shadow:
-      var(--misty-elevation-1-ambient),
-      var(--misty-elevation-1-contact),
-      0 0 0 1px rgba(15, 23, 42, 0.06);
-  }
-
-  .glass-2 {
-    background: rgba(var(--misty-glass-rgb), max(0.3, calc(var(--misty-glass-opacity-base) - 0.1)));
-    box-shadow:
-      var(--misty-elevation-2-ambient),
-      var(--misty-elevation-2-contact),
-      0 0 0 1px rgba(15, 23, 42, 0.06);
-  }
-
-  .glass-3 {
-    background: rgba(var(--misty-glass-rgb), var(--misty-glass-opacity-base));
-    box-shadow:
-      var(--misty-elevation-3-ambient),
-      var(--misty-elevation-3-contact),
-      0 0 0 1px rgba(15, 23, 42, 0.06);
-  }
-
-  .glass-interactive {
-    transition:
-      transform var(--misty-motion-duration-normal) var(--misty-motion-easing-standard),
-      box-shadow var(--misty-motion-duration-normal) var(--misty-motion-easing-standard);
-  }
-
-  .glass-interactive:hover {
-    transform: translateY(-1px);
-    box-shadow:
-      var(--misty-elevation-2-ambient),
-      var(--misty-elevation-2-contact),
-      0 0 0 1px rgba(15, 23, 42, 0.08);
-  }
-
-  /* Botones (packages/web/src/components/misty-button.js) */
+  /*
+   * Enlaces con aspecto de <misty-button>. <misty-button> renderiza un <button>,
+   * así que para navegar se usa <a> con la misma receta (packages/web/src/components/misty-button.js).
+   */
   .btn {
+    --_fg: var(--misty-text-on-accent);
+    --_bg: var(--misty-accent-6);
+    --_bd: transparent;
+    --_shadow: var(--misty-elevation-1);
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    height: 38px;
-    padding: 0 1rem;
+    gap: var(--misty-space-2);
+    height: 36px;
+    padding: 0 var(--misty-space-4);
     border-radius: var(--misty-radius-lg);
-    font-size: 14px;
-    font-weight: 500;
+    border: 1px solid var(--_bd);
+    background: var(--_bg);
+    color: var(--_fg);
+    box-shadow: var(--_shadow);
+    font-size: var(--misty-font-size-md);
+    font-weight: var(--misty-font-weight-medium);
     letter-spacing: 0.01em;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
-    -webkit-backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
-    backdrop-filter: blur(var(--misty-glass-blur)) saturate(var(--misty-glass-saturate));
+    -webkit-tap-highlight-color: transparent;
     transition:
-      transform var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
-      background var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
+      background-color var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
       border-color var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
       box-shadow var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
       color var(--misty-motion-duration-fast) var(--misty-motion-easing-standard);
   }
 
-  .btn:hover {
-    transform: translateY(-1px);
-  }
-
-  .btn:active {
-    transform: translateY(0);
+  .btn:focus-visible {
+    box-shadow: 0 0 0 3px var(--misty-focus-ring);
+    border-radius: var(--misty-radius-lg);
   }
 
   .btn-sm {
-    height: 30px;
-    padding: 0 0.75rem;
-    font-size: 12px;
+    height: 28px;
+    padding: 0 var(--misty-space-3);
+    font-size: var(--misty-font-size-xs);
   }
 
-  .btn-primary {
-    color: color-mix(in srgb, var(--misty-accent-base) 78%, #0f172a);
-    background: rgba(var(--misty-accent-rgb), 0.16);
-    border: 1px solid rgba(var(--misty-accent-rgb), 0.3);
-    box-shadow: 0 0 0 1px rgba(var(--misty-accent-rgb), 0.06);
-  }
-
+  /* primary: acento sólido; una sola por vista */
   .btn-primary:hover {
-    background: rgba(var(--misty-accent-rgb), 0.24);
-    border-color: rgba(var(--misty-accent-rgb), 0.42);
-    box-shadow: 0 0 0 1px rgba(var(--misty-accent-rgb), 0.1);
+    --_bg: var(--misty-accent-5);
   }
 
+  .btn-primary:active {
+    --_bg: var(--misty-accent-7);
+    --_shadow: none;
+  }
+
+  /* tinted: cristal tintado con el acento */
+  .btn-tinted,
+  .btn-ghost[aria-pressed='true'] {
+    --_fg: var(--misty-accent-text);
+    --_bg: var(--misty-accent-light-2);
+    --_bd: var(--misty-accent-light-3);
+    --_shadow: none;
+    -webkit-backdrop-filter: var(--misty-glass-effect-filter);
+    backdrop-filter: var(--misty-glass-effect-filter);
+  }
+
+  .btn-tinted:hover,
+  .btn-ghost[aria-pressed='true']:hover {
+    --_bg: var(--misty-accent-light-3);
+    --_bd: var(--misty-accent-light-4);
+  }
+
+  /* glass: cristal neutro */
   .btn-glass {
-    color: var(--misty-text-primary);
-    background: rgba(var(--misty-glass-rgb), max(0.35, calc(var(--misty-glass-opacity-base) - 0.15)));
-    border: 1px solid rgba(255, 255, 255, calc(var(--misty-glass-border-opacity) * 0.7));
-    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.06);
+    --_fg: var(--misty-text-1);
+    --_bg: var(--misty-surface-1);
+    --_bd: var(--misty-glass-effect-edge);
+    --_shadow: 0 0 0 1px var(--misty-border-2);
+    -webkit-backdrop-filter: var(--misty-glass-effect-filter);
+    backdrop-filter: var(--misty-glass-effect-filter);
   }
 
   .btn-glass:hover {
-    background: rgba(var(--misty-glass-rgb), min(0.75, calc(var(--misty-glass-opacity-base) + 0.08)));
-    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.1);
+    --_bg: var(--misty-surface-3);
+    --_shadow: 0 0 0 1px var(--misty-border-3);
   }
 
+  .btn-glass:active {
+    --_bg: var(--misty-surface-2);
+  }
+
+  /* ghost: invisible hasta el hover */
   .btn-ghost {
-    color: var(--misty-text-secondary);
-    background: transparent;
-    border: 1px solid transparent;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    --_fg: var(--misty-text-2);
+    --_bg: transparent;
+    --_bd: transparent;
+    --_shadow: none;
   }
 
   .btn-ghost:hover {
-    color: var(--misty-text-primary);
-    background: rgba(var(--misty-glass-rgb), 0.35);
-    border-color: rgba(255, 255, 255, calc(var(--misty-glass-border-opacity) * 0.7));
-    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.05);
+    --_fg: var(--misty-text-1);
+    --_bg: var(--misty-fill-2);
   }
 
-  .btn-ghost[aria-current='true'],
-  .btn-ghost[aria-pressed='true'] {
-    color: color-mix(in srgb, var(--misty-accent-base) 78%, #0f172a);
-    background: rgba(var(--misty-accent-rgb), 0.12);
-    border-color: rgba(var(--misty-accent-rgb), 0.24);
+  .btn-ghost:active {
+    --_bg: var(--misty-fill-3);
   }
 
-  /* Badges (packages/web/src/components/misty-badge.js) */
-  .badge {
+  /* Chip de habilidad: nombre propio con logo, sin las mayúsculas del badge */
+  .chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.375rem;
-    height: 24px;
-    padding: 0 10px;
+    gap: var(--misty-space-2);
+    height: 30px;
+    padding: 0 var(--misty-space-3);
     border-radius: var(--misty-radius-pill);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.015em;
+    border: 1px solid var(--misty-border-2);
+    background: var(--misty-fill-1);
+    color: var(--misty-text-1);
+    font-size: var(--misty-font-size-sm);
+    font-weight: var(--misty-font-weight-medium);
     white-space: nowrap;
-    color: var(--misty-text-secondary);
-    background: rgba(var(--misty-glass-rgb), var(--misty-glass-opacity-base));
-    border: 1px solid rgba(15, 23, 42, 0.12);
-    box-shadow: 0 1px 3px rgba(15, 23, 42, calc(0.08 * var(--misty-glass-shadow-strength)));
-  }
-
-  .badge-accent {
-    color: color-mix(in srgb, var(--misty-accent-base) 78%, #0f172a);
-    background: rgba(var(--misty-accent-rgb), 0.16);
-    border-color: rgba(var(--misty-accent-rgb), 0.3);
-  }
-
-  .badge-success {
-    color: #065f46;
-    background: rgba(15, 157, 88, 0.16);
-    border-color: rgba(15, 157, 88, 0.3);
   }
 
   /* Tipografía de sección */
   .section-title {
     @apply text-2xl font-semibold tracking-tight sm:text-3xl;
-    color: var(--misty-text-primary);
+    color: var(--misty-text-1);
   }
 
   .section-kicker {
-    @apply text-xs font-semibold uppercase tracking-wider;
-    color: color-mix(in srgb, var(--misty-accent-base) 78%, #0f172a);
-  }
-
-  .text-secondary {
-    color: var(--misty-text-secondary);
-  }
-
-  .text-muted {
-    color: var(--misty-text-muted);
-  }
-
-  .text-accent {
-    color: color-mix(in srgb, var(--misty-accent-base) 78%, #0f172a);
+    font-size: var(--misty-font-size-xs);
+    font-weight: var(--misty-font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--misty-accent-text);
   }
 }

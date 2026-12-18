@@ -81,8 +81,8 @@ const es = {
         id: 'misty',
         title: 'Misty Design System',
         description:
-          'Sistema de diseño agnóstico a la tecnología que combina cristal ligero y esmerilado (inspirado en Windows 7 Aero) con una jerarquía sutil por elevación (inspirada en Material Design). Tokens en W3C DTCG JSON compilados con Style Dictionary, Web Components sin dependencias y un laboratorio visual interactivo con calibración en vivo.',
-        highlights: ['Design tokens', 'Web Components', 'Monorepo pnpm', 'Docs-as-code'],
+          'Sistema de diseño agnóstico a la tecnología que combina cristal ligero y esmerilado (inspirado en Windows 7 Aero), una elevación sutil (inspirada en Material Design) y color en capas translúcidas al estilo de Arco: paletas OKLCH de 10 pasos con rellenos, bordes y tintes con alfa. Tokens W3C DTCG compilados con Style Dictionary, Web Components con Lit integrados con formularios, verificación automática de contraste WCAG AA y un laboratorio visual con calibración en vivo. Publicado en npm como @misty-ds.',
+        highlights: ['Design tokens', 'Web Components (Lit)', 'WCAG AA', 'npm'],
         tech: ['JavaScript', 'HTML', 'CSS', 'Vite'],
         url: 'https://github.com/taoreta-ed/misty',
       },
@@ -90,8 +90,8 @@ const es = {
         id: 'portfolio',
         title: 'Portafolio personal',
         description:
-          'Este sitio. Un portafolio bilingüe de una sola página hecho con React y Tailwind CSS que aplica la identidad visual de Misty: superficies de cristal esmerilado, acento Iris y movimiento suave. Se despliega en GitHub Pages con GitHub Actions.',
-        highlights: ['Bilingüe ES/EN', 'Identidad Misty', 'Despliegue con CI'],
+          'Este sitio. Un portafolio bilingüe de una sola página hecho con React y Tailwind CSS sobre Misty: usa sus tokens, tipografías y componentes directamente desde npm. Se despliega en GitHub Pages con GitHub Actions.',
+        highlights: ['Bilingüe ES/EN', 'Hecho con Misty', 'Despliegue con CI'],
         tech: ['React', 'Tailwind', 'Vite', 'JavaScript'],
         url: 'https://github.com/taoreta-ed/taoreta-ed',
       },
