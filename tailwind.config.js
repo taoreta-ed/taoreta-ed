@@ -3,33 +3,31 @@ module.exports = {
   content: ['./index.html', './src/**/*.{html,js,ts,jsx,tsx}'],
   theme: {
     extend: {
-      // Paleta del sistema de diseño Misty (taoreta-ed/misty)
+      // Todo apunta a los tokens de @misty-ds/tokens, así que una actualización
+      // de Misty cambia el sitio sin tocar estos valores.
       colors: {
-        mist: {
-          50: '#F8FAFC',
-          100: '#F1F5F9',
-          200: '#E2E8F0',
-          400: '#94A3B8',
-          500: '#64748B',
-          700: '#334155',
-          900: '#0F172A',
+        accent: {
+          DEFAULT: 'var(--misty-accent-6)',
+          text: 'var(--misty-accent-text)',
         },
-        iris: {
-          500: '#5B5CE6',
-          600: '#4A4BD4',
-          700: '#3D3EC0',
+        ink: {
+          1: 'var(--misty-text-1)',
+          2: 'var(--misty-text-2)',
+          3: 'var(--misty-text-3)',
+          4: 'var(--misty-text-4)',
         },
       },
       borderRadius: {
-        'misty-sm': '3px',
-        'misty-md': '4px',
-        'misty-lg': '8px',
+        'misty-sm': 'var(--misty-radius-sm)',
+        'misty-md': 'var(--misty-radius-md)',
+        'misty-lg': 'var(--misty-radius-lg)',
       },
       fontFamily: {
-        sans: ['system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        sans: ['var(--misty-font-family-sans)'],
+        mono: ['var(--misty-font-family-mono)'],
       },
       transitionTimingFunction: {
-        misty: 'cubic-bezier(0.2, 0, 0, 1)',
+        misty: 'var(--misty-motion-easing-standard)',
       },
     },
   },

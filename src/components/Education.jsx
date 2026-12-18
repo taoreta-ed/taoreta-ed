@@ -9,11 +9,15 @@ const Education = () => {
         <Section id="education" kicker={education.kicker} title={education.title}>
             <div className="grid gap-4 md:grid-cols-2">
                 {education.items.map((item) => (
-                    <article key={item.school} className="glass-1 p-5 sm:p-6">
-                        <h3 className="font-semibold">{item.school}</h3>
-                        <p className="text-secondary mt-1 text-[15px]">{item.degree}</p>
-                        <p className="badge mt-4">{item.status}</p>
-                    </article>
+                    <misty-surface key={item.school} elevation="1" padding="lg">
+                        <article>
+                            <h3 className="font-semibold">{item.school}</h3>
+                            <p className="mt-1 text-[15px] text-ink-2">{item.degree}</p>
+                            <div className="mt-4">
+                                <misty-badge>{item.status}</misty-badge>
+                            </div>
+                        </article>
+                    </misty-surface>
                 ))}
             </div>
         </Section>
