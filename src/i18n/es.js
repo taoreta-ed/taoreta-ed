@@ -1,8 +1,8 @@
 const es = {
   meta: {
-    title: 'Eduardo Hernández Castro · Ingeniería en Sistemas Computacionales',
+    title: 'Eduardo Castro · Ingeniería en Sistemas Computacionales',
     description:
-      'Portafolio de Eduardo Hernández Castro, estudiante de Ingeniería en Sistemas Computacionales en IPN ESCOM, interesado en backend, desarrollo de producto y análisis de datos.',
+      'Portafolio de Eduardo Castro, estudiante de Ingeniería en Sistemas Computacionales en IPN ESCOM, interesado en backend, desarrollo de producto y análisis de datos.',
   },
   nav: {
     about: 'Sobre mí',
@@ -13,7 +13,7 @@ const es = {
   },
   hero: {
     kicker: 'Hola, soy Taoreta',
-    name: 'Eduardo Hernández Castro',
+    name: 'Eduardo Castro',
     role: 'Estudiante de Ingeniería en Sistemas Computacionales · IPN ESCOM',
     summary:
       'Estudiante de Ingeniería en Sistemas Computacionales con interés en desarrollo backend, desarrollo de producto y análisis de datos. Disfruto resolver problemas y construir software eficiente y mantenible. Más de un año impartiendo clases de programación a públicos de edades muy distintas.',

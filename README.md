@@ -1,6 +1,6 @@
 # Hola, soy Taoreta
 
-Soy Eduardo Hernández Castro, estudiante de Ingeniería en Sistemas Computacionales en el IPN ESCOM, me interesa el desarrollo backend, el desarrollo de producto y el análisis de datos.
+Soy Eduardo Castro, estudiante de Ingeniería en Sistemas Computacionales en el IPN ESCOM, me interesa el desarrollo backend, el desarrollo de producto y el análisis de datos.
 
 Actualmente trabajo como Full-Stack & Applied AI Engineer en MAYia Inteligencia Artificial, donde llevo demos y prototipos con IA a plataformas mantenibles y listas para producción.
 

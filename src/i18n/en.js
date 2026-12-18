@@ -1,8 +1,8 @@
 const en = {
   meta: {
-    title: 'Eduardo Hernández Castro · Computer Systems Engineering',
+    title: 'Eduardo Castro · Computer Systems Engineering',
     description:
-      'Portfolio of Eduardo Hernández Castro, Computer Systems Engineering student at IPN ESCOM interested in backend, product development and data analysis.',
+      'Portfolio of Eduardo Castro, Computer Systems Engineering student at IPN ESCOM interested in backend, product development and data analysis.',
   },
   nav: {
     about: 'About',
@@ -13,7 +13,7 @@ const en = {
   },
   hero: {
     kicker: 'Hi, I’m Taoreta',
-    name: 'Eduardo Hernández Castro',
+    name: 'Eduardo Castro',
     role: 'Computer Systems Engineering student · IPN ESCOM',
     summary:
       'Computer Systems Engineering student interested in backend development, product development and data analysis. I enjoy solving problems and building efficient, maintainable software. Over a year teaching programming to audiences of very different ages.',

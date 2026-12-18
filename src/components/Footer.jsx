@@ -10,7 +10,7 @@ const Footer = () => {
             <misty-surface elevation="1" padding="md" class="mx-auto block w-full max-w-5xl">
                 <div className="flex flex-col items-center justify-between gap-4 text-sm sm:flex-row">
                     <div className="text-center sm:text-left">
-                        <p className="font-semibold">Taoreta · Eduardo Hernández Castro</p>
+                        <p className="font-semibold">Taoreta · Eduardo Castro</p>
                         <p className="mt-0.5 text-xs text-ink-3">{t.footer.builtWith}</p>
                     </div>
                     <div className="flex items-center gap-1">
