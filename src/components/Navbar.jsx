@@ -17,7 +17,19 @@ const Navbar = () => {
             <misty-surface elevation="3" padding="sm" class="mx-auto block w-full max-w-5xl">
                 <div className="flex items-center justify-between gap-3">
                     <a href="#about" className="flex items-center gap-2.5 font-semibold" aria-label="Taoreta">
-                        <span aria-hidden="true" className="h-7 w-7 rounded-misty-sm bg-accent" />
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 32 32"
+                            className="h-7 w-7 text-accent"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="3.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        >
+                            <path d="M5.5 11.5Q6.5 8 10.5 8H26.5" />
+                            <path d="M17 8V21.5Q17 26 21.5 26" />
+                        </svg>
                         <span className="hidden text-[15px] sm:inline">Taoreta</span>
                     </a>
 
