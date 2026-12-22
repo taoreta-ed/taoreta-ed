@@ -16,7 +16,7 @@ const ProjectCard = ({ title, description, highlights, tech, url, linkLabel }) =
                 ))}
             </ul>
 
-            <div className="mt-6 flex items-center justify-between gap-4">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                     {tech.map((name) => (
                         <IconWithTooltip key={name} IconComponent={techIcons[name]} title={name} size={20} />
