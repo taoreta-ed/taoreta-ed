@@ -45,7 +45,7 @@
 }
 
 @layer components {
-  /* Fondo "Misty Sky" (taoreta-ed/misty: apps/lab/src/lab.css) */
+  /* Fondo "Misty Sky" (taoreta-ed/misty: apps/lab/src/scenes.css) */
   .misty-backdrop {
     position: fixed;
     inset: 0;
