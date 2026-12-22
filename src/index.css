@@ -26,11 +26,11 @@
   body {
     @apply font-sans antialiased;
     color: var(--misty-text-1);
-    background: #eef2ff;
+    background: #a6beee;
   }
 
   [data-theme='dark'] body {
-    background: #0b1226;
+    background: #181d3a;
   }
 
   ::selection {
@@ -58,26 +58,31 @@
 }
 
 @layer components {
-  /* Fondo "Misty Sky" (taoreta-ed/misty: apps/lab/src/scenes.css) */
+  /* Fondo "Milky Way": lo pinta src/theme/milkyWay.js; el degradado es su cielo sin galaxia */
   .misty-backdrop {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
     z-index: -1;
+    overflow: hidden;
     pointer-events: none;
-    background:
-      radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.55) 0%, transparent 45%),
-      radial-gradient(circle at 82% 20%, rgba(129, 140, 248, 0.45) 0%, transparent 48%),
-      radial-gradient(circle at 60% 82%, rgba(14, 165, 233, 0.35) 0%, transparent 50%),
-      linear-gradient(135deg, #dbeafe 0%, #e0f2fe 48%, #eef2ff 100%);
+    background: linear-gradient(180deg, #a6beee 0%, #ccd2f6 100%);
   }
 
-  /* Versión nocturna de la misma escena */
   [data-theme='dark'] .misty-backdrop {
-    background:
-      radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
-      radial-gradient(circle at 82% 20%, rgba(99, 102, 241, 0.32) 0%, transparent 48%),
-      radial-gradient(circle at 60% 82%, rgba(14, 165, 233, 0.2) 0%, transparent 50%),
-      linear-gradient(135deg, #0b1226 0%, #0e1b33 48%, #151433 100%);
+    background: linear-gradient(180deg, #181d3a 0%, #24284c 100%);
+  }
+
+  .misty-backdrop canvas {
+    display: block;
+  }
+
+  /* Texto directo sobre el cielo, sin cristal que lo aclare: de día usa un acento más oscuro */
+  [data-theme='light'] .on-sky {
+    --misty-accent-text: var(--misty-accent-9);
   }
 
   /*

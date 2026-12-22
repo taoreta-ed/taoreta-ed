@@ -52,7 +52,7 @@ npm run preview
 
 - `src/components/`: secciones del sitio (header, experiencia, proyectos, habilidades, pie de página)
 - `src/i18n/`: textos en `es.js` y `en.js`, y el contexto que cambia de idioma
-- `src/theme/`: modo claro y oscuro; sigue al sistema hasta que se elige uno con el botón del navbar
+- `src/theme/`: modo claro y oscuro (sigue al sistema hasta que se elige uno con el botón del navbar) y el fondo Milky Way
 - `src/data/skills.js`: grupos de habilidades y sus íconos
 - `public/`: favicon e imágenes
 

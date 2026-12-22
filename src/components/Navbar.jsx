@@ -1,6 +1,6 @@
 import { MoonIcon, SunIcon } from '@heroicons/react/20/solid';
 import { useLang } from '../i18n/LanguageContext';
-import { useTheme } from '../theme/useTheme';
+import { useTheme } from '../theme/ThemeContext';
 
 const LANGS = ['es', 'en'];
 

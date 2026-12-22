@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 // El valor inicial lo pone el script en línea de index.html, que usa la misma clave.
 const STORAGE_KEY = 'taoreta-theme';
+
+const ThemeContext = createContext(null);
 
 function readSaved() {
   try {
@@ -11,7 +13,7 @@ function readSaved() {
   }
 }
 
-export function useTheme() {
+export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'));
 
   useEffect(() => {
@@ -38,5 +40,13 @@ export function useTheme() {
     }
   }, [theme]);
 
-  return { theme, toggleTheme };
+  const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme]);
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+}
+
+export function useTheme() {
+  const ctx = useContext(ThemeContext);
+  if (!ctx) throw new Error('useTheme debe usarse dentro de <ThemeProvider>');
+  return ctx;
 }
