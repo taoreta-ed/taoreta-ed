@@ -1,11 +1,11 @@
 import { CheckBadgeIcon } from '@heroicons/react/20/solid';
 import { useLang } from '../i18n/LanguageContext';
-import { skillGroups, techIcons } from '../data/skills';
+import { skillGroups, techIconClass, techIcons } from '../data/skills';
 import Section from './Section';
 
-const SkillChip = ({ label, Icon }) => (
+const SkillChip = ({ label, Icon, iconClass }) => (
     <li className="chip">
-        {Icon && <Icon size={16} aria-hidden="true" />}
+        {Icon && <Icon size={16} className={iconClass} aria-hidden="true" />}
         {label}
     </li>
 );
@@ -35,7 +35,14 @@ const Skills = () => {
                                 {group.items.map((item) => {
                                     const label = typeof item === 'string' ? item : skills.items[item.key];
                                     const iconKey = typeof item === 'string' ? item : item.icon;
-                                    return <SkillChip key={label} label={label} Icon={techIcons[iconKey]} />;
+                                    return (
+                                        <SkillChip
+                                            key={label}
+                                            label={label}
+                                            Icon={techIcons[iconKey]}
+                                            iconClass={techIconClass[iconKey]}
+                                        />
+                                    );
                                 })}
                             </ul>
                         </article>

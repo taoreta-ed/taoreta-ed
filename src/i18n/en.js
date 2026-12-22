@@ -10,6 +10,8 @@ const en = {
     projects: 'Projects',
     skills: 'Skills',
     languageLabel: 'Language',
+    toDark: 'Switch to dark mode',
+    toLight: 'Switch to light mode',
   },
   hero: {
     kicker: 'Hi, I’m Taoreta',

@@ -7,7 +7,7 @@ module.exports = {
       // de Misty cambia el sitio sin tocar estos valores.
       colors: {
         accent: {
-          DEFAULT: 'var(--misty-accent-6)',
+          DEFAULT: 'var(--site-accent-mark)',
           text: 'var(--misty-accent-text)',
         },
         ink: {
