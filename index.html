@@ -8,20 +8,9 @@
         name="description"
         content="Portafolio de Eduardo Castro, estudiante de Ingeniería en Sistemas Computacionales en IPN ESCOM, interesado en backend, desarrollo de producto y análisis de datos."
     />
-    <meta name="theme-color" content="#5B5CE6" />
     <meta property="og:title" content="Eduardo Castro · Taoreta" />
     <meta property="og:description" content="Backend, desarrollo de producto y análisis de datos · IPN ESCOM" />
     <meta property="og:type" content="website" />
-    <script>
-        // Corre antes del primer pintado para que la página no parpadee con el tema equivocado.
-        // Usa la misma clave que src/theme/ThemeContext.jsx.
-        (() => {
-            let saved = null;
-            try { saved = localStorage.getItem('taoreta-theme'); } catch {}
-            const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : system;
-        })();
-    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
 <body>

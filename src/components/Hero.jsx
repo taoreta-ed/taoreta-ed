@@ -30,14 +30,14 @@ const Hero = () => {
                         </ul>
 
                         <div className="mt-7 flex flex-wrap gap-3">
-                            <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                            <misty-button variant="primary" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">
                                 <LinkedinPlain size={16} color="currentColor" aria-hidden="true" />
                                 {hero.cta.linkedin}
-                            </a>
-                            <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="btn btn-glass">
+                            </misty-button>
+                            <misty-button variant="glass" href={LINKS.github} target="_blank" rel="noopener noreferrer">
                                 <GithubOriginal size={16} className="icon-mono" aria-hidden="true" />
                                 {hero.cta.github}
-                            </a>
+                            </misty-button>
                         </div>
                     </div>
 

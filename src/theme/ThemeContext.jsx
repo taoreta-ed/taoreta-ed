@@ -1,46 +1,28 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useMemo, useSyncExternalStore } from 'react';
+import { initTheme } from '@misty-ds/tokens/theme';
+import { THEME_STORAGE_KEY } from './storageKey';
 
-// El valor inicial lo pone el script en línea de index.html, que usa la misma clave.
-const STORAGE_KEY = 'taoreta-theme';
+const listeners = new Set();
+
+// Misty sigue al sistema hasta que la persona elige un tema y guarda la elección.
+// Se crea una sola vez, fuera de React, porque initTheme() no tiene limpieza.
+const controller = initTheme({
+  storageKey: THEME_STORAGE_KEY,
+  onChange: () => listeners.forEach((notify) => notify()),
+});
+
+const subscribe = (notify) => {
+  listeners.add(notify);
+  return () => listeners.delete(notify);
+};
 
 const ThemeContext = createContext(null);
 
-function readSaved() {
-  try {
-    return localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null; // localStorage puede no estar disponible (modo privado, etc.)
-  }
-}
-
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'));
+  const theme = useSyncExternalStore(subscribe, () => controller.theme);
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
-
-  // Sigue al sistema hasta que la persona elige un tema.
-  useEffect(() => {
-    const system = matchMedia('(prefers-color-scheme: dark)');
-    const onChange = (event) => {
-      if (!readSaved()) setTheme(event.matches ? 'dark' : 'light');
-    };
-    system.addEventListener('change', onChange);
-    return () => system.removeEventListener('change', onChange);
-  }, []);
-
-  const toggleTheme = useCallback(() => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Ignorar si no se puede persistir
-    }
-  }, [theme]);
-
-  const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme]);
+  // forced: el navegador oscurece la página por su cuenta y el tema no se puede cambiar.
+  const value = useMemo(() => ({ theme, toggleTheme: controller.toggle, forced: controller.forced }), [theme]);
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

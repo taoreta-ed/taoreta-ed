@@ -16,8 +16,8 @@
   "description": "",
   "dependencies": {
     "@heroicons/react": "^2.2.0",
-    "@misty-ds/tokens": "^0.3.0",
-    "@misty-ds/web": "^0.3.0",
+    "@misty-ds/tokens": "^0.4.0",
+    "@misty-ds/web": "^0.4.0",
     "@vitejs/plugin-react": "^4.3.4",
     "devicons-react": "^1.4.0",
     "react": "^19.0.0",

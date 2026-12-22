@@ -4,33 +4,29 @@
 
 /*
  * Las variables --misty-* vienen de @misty-ds/tokens (importado en main.jsx).
- * Aquí solo vive lo que Misty no ofrece como componente: el fondo, los enlaces
- * con aspecto de botón y los chips de habilidades. Todo consume tokens semánticos.
+ * Aquí solo vive lo que Misty no ofrece como componente: los botones que necesitan
+ * atributos ARIA y los chips de habilidades. Todo consume tokens semánticos.
  */
 
 @layer base {
-  /* Acento de logo, viñetas e íconos: más claro sobre fondo oscuro */
-  :root {
-    --site-accent-mark: var(--misty-accent-6);
-  }
-
-  [data-theme='dark'] {
-    --site-accent-mark: var(--misty-accent-4);
-  }
-
+  /*
+   * Color de respaldo mientras carga <misty-backdrop>, que después pone el suyo en <html>.
+   * :where() no suma especificidad, para que el de Misty siempre gane. <body> no debe tener
+   * fondo propio: taparía el cielo.
+   */
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
+    background: #a6beee;
+  }
+
+  html:where([data-theme='dark']) {
+    background: #181d3a;
   }
 
   body {
     @apply font-sans antialiased;
     color: var(--misty-text-1);
-    background: #a6beee;
-  }
-
-  [data-theme='dark'] body {
-    background: #181d3a;
   }
 
   ::selection {
@@ -58,43 +54,16 @@
 }
 
 @layer components {
-  /* Fondo "Milky Way": lo pinta src/theme/milkyWay.js; el degradado es su cielo sin galaxia */
-  .misty-backdrop {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100lvh;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-    background: linear-gradient(180deg, #a6beee 0%, #ccd2f6 100%);
-  }
-
-  [data-theme='dark'] .misty-backdrop {
-    background: linear-gradient(180deg, #181d3a 0%, #24284c 100%);
-  }
-
-  .misty-backdrop canvas {
-    display: block;
-  }
-
-  /* Texto directo sobre el cielo, sin cristal que lo aclare: de día usa un acento más oscuro */
-  [data-theme='light'] .on-sky {
-    --misty-accent-text: var(--misty-accent-9);
+  /* Texto directo sobre el cielo, sin cristal detrás */
+  .on-sky {
+    --misty-accent-text: var(--misty-accent-text-on-backdrop);
   }
 
   /*
-   * Enlaces con aspecto de <misty-button>. <misty-button> renderiza un <button>,
-   * así que para navegar se usa <a> con la misma receta (packages/web/src/components/misty-button.js).
+   * Botones con la receta de <misty-button variant="ghost">, solo para los que llevan aria-label o
+   * aria-pressed: puestos en <misty-button> no llegan a su <button> interno. Lo demás usa <misty-button>.
    */
   .btn {
-    --_fg: var(--misty-text-on-accent);
-    --_bg: var(--misty-accent-6);
-    --_bd: transparent;
-    --_shadow: var(--misty-elevation-1);
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -105,7 +74,6 @@
     border: 1px solid var(--_bd);
     background: var(--_bg);
     color: var(--_fg);
-    box-shadow: var(--_shadow);
     font-size: var(--misty-font-size-md);
     font-weight: var(--misty-font-weight-medium);
     letter-spacing: 0.01em;
@@ -116,7 +84,6 @@
     transition:
       background-color var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
       border-color var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
-      box-shadow var(--misty-motion-duration-fast) var(--misty-motion-easing-standard),
       color var(--misty-motion-duration-fast) var(--misty-motion-easing-standard);
   }
 
@@ -131,58 +98,11 @@
     font-size: var(--misty-font-size-xs);
   }
 
-  /* primary: acento sólido; una sola por vista */
-  .btn-primary:hover {
-    --_bg: var(--misty-accent-5);
-  }
-
-  .btn-primary:active {
-    --_bg: var(--misty-accent-7);
-    --_shadow: none;
-  }
-
-  /* tinted: cristal tintado con el acento */
-  .btn-tinted,
-  .btn-ghost[aria-pressed='true'] {
-    --_fg: var(--misty-accent-text);
-    --_bg: var(--misty-accent-light-2);
-    --_bd: var(--misty-accent-light-3);
-    --_shadow: none;
-    -webkit-backdrop-filter: var(--misty-glass-effect-filter);
-    backdrop-filter: var(--misty-glass-effect-filter);
-  }
-
-  .btn-tinted:hover,
-  .btn-ghost[aria-pressed='true']:hover {
-    --_bg: var(--misty-accent-light-3);
-    --_bd: var(--misty-accent-light-4);
-  }
-
-  /* glass: cristal neutro */
-  .btn-glass {
-    --_fg: var(--misty-text-1);
-    --_bg: var(--misty-surface-1);
-    --_bd: var(--misty-glass-effect-edge);
-    --_shadow: 0 0 0 1px var(--misty-border-2);
-    -webkit-backdrop-filter: var(--misty-glass-effect-filter);
-    backdrop-filter: var(--misty-glass-effect-filter);
-  }
-
-  .btn-glass:hover {
-    --_bg: var(--misty-surface-3);
-    --_shadow: 0 0 0 1px var(--misty-border-3);
-  }
-
-  .btn-glass:active {
-    --_bg: var(--misty-surface-2);
-  }
-
   /* ghost: invisible hasta el hover */
   .btn-ghost {
     --_fg: var(--misty-text-2);
     --_bg: transparent;
     --_bd: transparent;
-    --_shadow: none;
   }
 
   .btn-ghost:hover {
@@ -192,6 +112,20 @@
 
   .btn-ghost:active {
     --_bg: var(--misty-fill-3);
+  }
+
+  /* Opción elegida: cristal tintado, como la variante tinted */
+  .btn-ghost[aria-pressed='true'] {
+    --_fg: var(--misty-accent-text);
+    --_bg: var(--misty-accent-light-2);
+    --_bd: var(--misty-accent-light-3);
+    -webkit-backdrop-filter: var(--misty-glass-effect-filter);
+    backdrop-filter: var(--misty-glass-effect-filter);
+  }
+
+  .btn-ghost[aria-pressed='true']:hover {
+    --_bg: var(--misty-accent-light-3);
+    --_bd: var(--misty-accent-light-4);
   }
 
   /* Chip de habilidad: nombre propio con logo, sin las mayúsculas del badge */
