@@ -1,9 +1,14 @@
+import { MoonIcon, SunIcon } from '@heroicons/react/20/solid';
 import { useLang } from '../i18n/LanguageContext';
+import { useTheme } from '../theme/useTheme';
 
 const LANGS = ['es', 'en'];
 
 const Navbar = () => {
     const { lang, setLang, t } = useLang();
+    const { theme, toggleTheme } = useTheme();
+    const themeLabel = theme === 'dark' ? t.nav.toLight : t.nav.toDark;
+    const ThemeIcon = theme === 'dark' ? SunIcon : MoonIcon;
     const links = [
         { href: '#about', label: t.nav.about },
         { href: '#experience', label: t.nav.experience },
@@ -43,18 +48,29 @@ const Navbar = () => {
                         ))}
                     </ul>
 
-                    <div role="group" aria-label={t.nav.languageLabel} className="flex items-center gap-1">
-                        {LANGS.map((code) => (
-                            <button
-                                key={code}
-                                type="button"
-                                onClick={() => setLang(code)}
-                                aria-pressed={lang === code}
-                                className="btn btn-ghost btn-sm uppercase"
-                            >
-                                {code}
-                            </button>
-                        ))}
+                    <div className="flex items-center gap-1">
+                        <button
+                            type="button"
+                            onClick={toggleTheme}
+                            aria-label={themeLabel}
+                            title={themeLabel}
+                            className="btn btn-ghost btn-sm"
+                        >
+                            <ThemeIcon className="h-5 w-5" aria-hidden="true" />
+                        </button>
+                        <div role="group" aria-label={t.nav.languageLabel} className="flex items-center gap-1">
+                            {LANGS.map((code) => (
+                                <button
+                                    key={code}
+                                    type="button"
+                                    onClick={() => setLang(code)}
+                                    aria-pressed={lang === code}
+                                    className="btn btn-ghost btn-sm uppercase"
+                                >
+                                    {code}
+                                </button>
+                            ))}
+                        </div>
                     </div>
                 </div>
             </misty-surface>

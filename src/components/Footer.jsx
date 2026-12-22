@@ -29,7 +29,7 @@ const Footer = () => {
                             className="btn btn-ghost btn-sm"
                             aria-label="GitHub"
                         >
-                            <GithubOriginal size={16} aria-hidden="true" />
+                            <GithubOriginal size={16} className="icon-mono" aria-hidden="true" />
                         </a>
                         <a
                             href="https://www.linkedin.com/in/taoreta-ed/"

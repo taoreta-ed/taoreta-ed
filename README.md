@@ -24,7 +24,7 @@ Actualmente trabajo como Full-Stack & Applied AI Engineer en MAYia Inteligencia 
 
 ## Sobre este repositorio
 
-Portafolio bilingüe (español e inglés) de una sola página, hecho con React, Tailwind CSS y Vite sobre el sistema de diseño Misty, del que usa los tokens, las tipografías y los componentes directamente desde npm (`@misty-ds/tokens` y `@misty-ds/web`).
+Portafolio bilingüe (español e inglés) de una sola página, con modo claro y oscuro, hecho con React, Tailwind CSS y Vite sobre el sistema de diseño Misty, del que usa los tokens, las tipografías y los componentes directamente desde npm (`@misty-ds/tokens` y `@misty-ds/web`).
 
 ### Desarrollo local
 
@@ -52,6 +52,7 @@ npm run preview
 
 - `src/components/`: secciones del sitio (header, experiencia, proyectos, habilidades, pie de página)
 - `src/i18n/`: textos en `es.js` y `en.js`, y el contexto que cambia de idioma
+- `src/theme/`: modo claro y oscuro; sigue al sistema hasta que se elige uno con el botón del navbar
 - `src/data/skills.js`: grupos de habilidades y sus íconos
 - `public/`: favicon e imágenes
 

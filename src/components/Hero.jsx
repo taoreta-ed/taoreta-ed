@@ -35,7 +35,7 @@ const Hero = () => {
                                 {hero.cta.linkedin}
                             </a>
                             <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="btn btn-glass">
-                                <GithubOriginal size={16} aria-hidden="true" />
+                                <GithubOriginal size={16} className="icon-mono" aria-hidden="true" />
                                 {hero.cta.github}
                             </a>
                         </div>

@@ -53,6 +53,16 @@ export const techIcons = {
   Vite: VitejsOriginal,
 };
 
+// Logos que se pierden sobre fondo oscuro: los monocromos se invierten y los de color se aclaran
+// (clases en index.css; no afectan al modo claro).
+export const techIconClass = {
+  'Express.js': 'icon-mono',
+  GitHub: 'icon-mono',
+  Unity: 'icon-mono',
+  Java: 'icon-dim',
+  MySQL: 'icon-dim',
+};
+
 // Grupos tal como aparecen en el CV. Las entradas con `key` se traducen
 // desde `skills.items` del diccionario; las demás son nombres propios.
 export const skillGroups = [

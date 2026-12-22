@@ -9,6 +9,15 @@
  */
 
 @layer base {
+  /* Acento de logo, viñetas e íconos: más claro sobre fondo oscuro */
+  :root {
+    --site-accent-mark: var(--misty-accent-6);
+  }
+
+  [data-theme='dark'] {
+    --site-accent-mark: var(--misty-accent-4);
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
@@ -18,6 +27,10 @@
     @apply font-sans antialiased;
     color: var(--misty-text-1);
     background: #eef2ff;
+  }
+
+  [data-theme='dark'] body {
+    background: #0b1226;
   }
 
   ::selection {
@@ -56,6 +69,15 @@
       radial-gradient(circle at 82% 20%, rgba(129, 140, 248, 0.45) 0%, transparent 48%),
       radial-gradient(circle at 60% 82%, rgba(14, 165, 233, 0.35) 0%, transparent 50%),
       linear-gradient(135deg, #dbeafe 0%, #e0f2fe 48%, #eef2ff 100%);
+  }
+
+  /* Versión nocturna de la misma escena */
+  [data-theme='dark'] .misty-backdrop {
+    background:
+      radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
+      radial-gradient(circle at 82% 20%, rgba(99, 102, 241, 0.32) 0%, transparent 48%),
+      radial-gradient(circle at 60% 82%, rgba(14, 165, 233, 0.2) 0%, transparent 50%),
+      linear-gradient(135deg, #0b1226 0%, #0e1b33 48%, #151433 100%);
   }
 
   /*
@@ -181,6 +203,15 @@
     font-size: var(--misty-font-size-sm);
     font-weight: var(--misty-font-weight-medium);
     white-space: nowrap;
+  }
+
+  /* Logos oscuros sobre fondo oscuro (techIconClass en src/data/skills.js) */
+  [data-theme='dark'] .icon-mono {
+    filter: invert(1);
+  }
+
+  [data-theme='dark'] .icon-dim {
+    filter: brightness(1.7);
   }
 
   /* Tipografía de sección */
