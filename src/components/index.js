@@ -1,4 +1,3 @@
-export { default as Backdrop } from './Backdrop';
 export { default as Navbar } from './Navbar';
 export { default as Hero } from './Hero';
 export { default as Experience } from './Experience';

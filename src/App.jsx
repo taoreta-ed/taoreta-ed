@@ -1,11 +1,11 @@
 import { LanguageProvider } from './i18n/LanguageContext';
 import { ThemeProvider } from './theme/ThemeContext';
-import { Backdrop, Navbar, Hero, Experience, Education, Projects, Skills, Footer } from './components';
+import { Navbar, Hero, Experience, Education, Projects, Skills, Footer } from './components';
 
 const App = () => (
     <ThemeProvider>
         <LanguageProvider>
-            <Backdrop />
+            <misty-backdrop scene="milkyway" />
             <Navbar />
             <Hero />
             <main>

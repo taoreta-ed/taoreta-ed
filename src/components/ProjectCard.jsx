@@ -22,10 +22,10 @@ const ProjectCard = ({ title, description, highlights, tech, url, linkLabel }) =
                         <IconWithTooltip key={name} IconComponent={techIcons[name]} title={name} size={20} />
                     ))}
                 </div>
-                <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-tinted btn-sm">
+                <misty-button variant="tinted" size="sm" href={url} target="_blank" rel="noopener noreferrer">
                     {linkLabel}
                     <ArrowTopRightOnSquareIcon className="h-4 w-4" aria-hidden="true" />
-                </a>
+                </misty-button>
             </div>
         </article>
     </misty-surface>

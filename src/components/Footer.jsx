@@ -14,32 +14,35 @@ const Footer = () => {
                         <p className="mt-0.5 text-xs text-ink-3">{t.footer.builtWith}</p>
                     </div>
                     <div className="flex items-center gap-1">
-                        <a
+                        <misty-button
+                            variant="ghost"
+                            size="sm"
                             href="https://github.com/taoreta-ed/taoreta-ed"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn btn-ghost btn-sm"
                         >
                             {t.footer.source}
-                        </a>
-                        <a
+                        </misty-button>
+                        <misty-button
+                            variant="ghost"
+                            size="sm"
                             href="https://github.com/taoreta-ed"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn btn-ghost btn-sm"
-                            aria-label="GitHub"
                         >
                             <GithubOriginal size={16} className="icon-mono" aria-hidden="true" />
-                        </a>
-                        <a
+                            <span className="sr-only">GitHub</span>
+                        </misty-button>
+                        <misty-button
+                            variant="ghost"
+                            size="sm"
                             href="https://www.linkedin.com/in/taoreta-ed/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn btn-ghost btn-sm"
-                            aria-label="LinkedIn"
                         >
                             <LinkedinPlain size={16} aria-hidden="true" />
-                        </a>
+                            <span className="sr-only">LinkedIn</span>
+                        </misty-button>
                     </div>
                 </div>
             </misty-surface>
