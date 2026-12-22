@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eduardo Castro · Ingeniería en Sistemas Computacionales</title>
+    <meta
+        name="description"
+        content="Portafolio de Eduardo Castro, estudiante de Ingeniería en Sistemas Computacionales en IPN ESCOM, interesado en backend, desarrollo de producto y análisis de datos."
+    />
+    <meta property="og:title" content="Eduardo Castro · Taoreta" />
+    <meta property="og:description" content="Backend, desarrollo de producto y análisis de datos · IPN ESCOM" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/taoreta-ed/favicon.svg" />
+  <script type="module" crossorigin src="/taoreta-ed/assets/index-DrP54zQJ.js"></script>
+  <link rel="stylesheet" crossorigin href="/taoreta-ed/assets/index-CV3au-Dz.css">
+  <script>document.documentElement.dataset.theme=(function resolveTheme(storageKey) {
+  const probe = document.createElement('div');
+  probe.style.cssText = 'display: none; color-scheme: only light; background-color: canvas';
+  document.head.append(probe);
+  const canvas = getComputedStyle(probe).backgroundColor;
+  probe.remove();
+  // A browser that does not know the `canvas` color leaves the background transparent. In high contrast
+  // mode the system picks that color, which says nothing about the page being darkened.
+  const forced =
+    /^rgb\(/.test(canvas) &&
+    canvas.match(/\d+/g).every((channel) => Number(channel) < 128) &&
+    !matchMedia('(forced-colors: active)').matches;
+
+  let saved = null;
+  try {
+    saved = localStorage.getItem(storageKey);
+  } catch {
+    // Storage blocked: the choice just does not persist.
+  }
+  if (forced) return { theme: 'dark', forced };
+  if (saved === 'light' || saved === 'dark') return { theme: saved, forced };
+  return { theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', forced };
+})("taoreta-theme").theme;</script>
+</head>
+<body>
+    <div id="root"></div>
+</body>
+</html>
