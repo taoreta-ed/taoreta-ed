@@ -4,8 +4,8 @@
 
 /*
  * Las variables --misty-* vienen de @misty-ds/tokens (importado en main.jsx).
- * Aquí solo vive lo que Misty no ofrece como componente: los botones que necesitan
- * atributos ARIA y los chips de habilidades. Todo consume tokens semánticos.
+ * Aquí solo vive lo que Misty no ofrece como componente: los botones con estado
+ * pulsado y los chips de habilidades. Todo consume tokens semánticos.
  */
 
 @layer base {
@@ -36,8 +36,8 @@
   a:focus-visible,
   button:focus-visible,
   [tabindex]:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px var(--misty-focus-ring);
+    outline: 3px solid var(--misty-focus-ring);
+    outline-offset: 2px;
     border-radius: var(--misty-radius-sm);
   }
 
@@ -60,8 +60,8 @@
   }
 
   /*
-   * Botones con la receta de <misty-button variant="ghost">, solo para los que llevan aria-label o
-   * aria-pressed: puestos en <misty-button> no llegan a su <button> interno. Lo demás usa <misty-button>.
+   * Botones con la receta de <misty-button variant="ghost">, solo para los que llevan
+   * aria-pressed: puesto en <misty-button> no llega a su <button> interno. Lo demás usa <misty-button>.
    */
   .btn {
     display: inline-flex;
@@ -88,7 +88,6 @@
   }
 
   .btn:focus-visible {
-    box-shadow: 0 0 0 3px var(--misty-focus-ring);
     border-radius: var(--misty-radius-lg);
   }
 

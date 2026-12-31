@@ -11,7 +11,7 @@ const ProjectCard = ({ title, description, highlights, tech, url, linkLabel }) =
             <ul className="mt-5 flex flex-wrap gap-2">
                 {highlights.map((item) => (
                     <li key={item}>
-                        <misty-badge variant="accent">{item}</misty-badge>
+                        <misty-badge tone="accent">{item}</misty-badge>
                     </li>
                 ))}
             </ul>

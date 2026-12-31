@@ -2,7 +2,7 @@ const es = {
   meta: {
     title: 'Eduardo Castro · Ingeniería en Sistemas Computacionales',
     description:
-      'Portafolio de Eduardo Castro, estudiante de Ingeniería en Sistemas Computacionales en IPN ESCOM, interesado en backend, desarrollo de producto y análisis de datos.',
+      'Portafolio de Eduardo Castro, desarrollador full-stack con interés en backend, desarrollo de producto y análisis de datos.',
   },
   nav: {
     about: 'Sobre mí',
@@ -16,9 +16,9 @@ const es = {
   hero: {
     kicker: 'Hola, soy Taoreta',
     name: 'Eduardo Castro',
-    role: 'Estudiante de Ingeniería en Sistemas Computacionales · IPN ESCOM',
+    role: 'Desarrollador full-stack · Ingeniería en Sistemas Computacionales, IPN ESCOM',
     summary:
-      'Estudiante de Ingeniería en Sistemas Computacionales con interés en desarrollo backend, desarrollo de producto y análisis de datos. Disfruto resolver problemas y construir software eficiente y mantenible. Más de un año impartiendo clases de programación a públicos de edades muy distintas.',
+      'Desarrollador full-stack con interés en backend, desarrollo de producto y análisis de datos. Disfruto resolver problemas y construir software eficiente y mantenible.',
     interests: ['Backend', 'Producto', 'Análisis de datos'],
     avatarAlt: 'Ilustración de perfil de un caballero',
     cta: {
@@ -37,9 +37,9 @@ const es = {
         period: 'Noviembre 2026 – Actualidad',
         tags: ['Ollama', 'Qwen', 'IA local', 'Arquitectura', 'Documentación'],
         bullets: [
-          'Lidero el desarrollo técnico, la arquitectura y la transición de demos y prototipos con IA a plataformas de software mantenibles y listas para producción.',
+          'Participo en el desarrollo técnico, la arquitectura y la transición de demos y prototipos con IA a plataformas de software mantenibles y listas para producción.',
           'Desarrollé una demo de asistente de IA con modelos locales (Ollama, Qwen) que responde consultas con salida JSON validada, ejecutándose en una GPU de 8 GB.',
-          'Documento proyectos con requerimientos, casos de uso, flujos y diagramas de clases.',
+          'Documento proyectos con requerimientos y especificaciones orientadas a spec-driven development (SDD).',
         ],
       },
       {
@@ -76,7 +76,7 @@ const es = {
       {
         school: 'Instituto Politécnico Nacional — ESCOM',
         degree: 'Ingeniería en Sistemas Computacionales',
-        status: 'Materias concluyen en enero de 2027',
+        status: 'En proceso de titulación',
       },
       {
         school: 'IPN — CECyT #9 “Juan de Dios Bátiz”',
@@ -94,7 +94,7 @@ const es = {
         id: 'misty',
         title: 'Misty Design System',
         description:
-          'Sistema de diseño agnóstico a la tecnología que combina cristal ligero y esmerilado (inspirado en Windows 7 Aero), una elevación sutil (inspirada en Material Design) y color en capas translúcidas al estilo de Arco: paletas OKLCH de 10 pasos con rellenos, bordes y tintes con alfa. Tokens W3C DTCG compilados con Style Dictionary, Web Components con Lit integrados con formularios, verificación automática de contraste WCAG AA y un laboratorio visual con calibración en vivo. Publicado en npm como @misty-ds.',
+          'Sistema de diseño agnóstico a la tecnología que combina cristal ligero y esmerilado (inspirado en Windows 7 Aero), una elevación sutil (inspirada en Material Design) y color en capas translúcidas al estilo de Arco: paletas OKLCH de 10 pasos con rellenos, bordes y tintes con alfa. Tokens W3C DTCG compilados con Style Dictionary, ocho Web Components con Lit (entre ellos campo, lista desplegable y diálogo) y un fondo con seis escenas, todo en claro y oscuro, con pruebas automáticas y verificación de contraste WCAG AA. Publicado en npm como @misty-ds.',
         highlights: ['Design tokens', 'Web Components (Lit)', 'WCAG AA', 'npm'],
         tech: ['JavaScript', 'HTML', 'CSS', 'Vite'],
         url: 'https://github.com/taoreta-ed/misty',
@@ -131,14 +131,16 @@ const es = {
     },
   },
   certification: {
-    kicker: 'Credenciales',
-    title: 'Certificación',
-    name: 'Google Cloud Computing Foundations',
-    modules: [
-      'Fundamentos de Cloud Computing',
-      'Infraestructura',
-      'Redes y seguridad',
-      'Datos, ML e IA',
+    kicker: 'Certificaciones',
+    items: [
+      {
+        name: 'Google Cloud Computing Foundations',
+        details: ['Fundamentos de Cloud Computing', 'Infraestructura', 'Redes y seguridad', 'Datos, ML e IA'],
+      },
+      {
+        name: 'Claude Code in Action',
+        details: ['Anthropic', 'Diciembre 2026'],
+      },
     ],
   },
   languages: {

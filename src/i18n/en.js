@@ -2,7 +2,7 @@ const en = {
   meta: {
     title: 'Eduardo Castro · Computer Systems Engineering',
     description:
-      'Portfolio of Eduardo Castro, Computer Systems Engineering student at IPN ESCOM interested in backend, product development and data analysis.',
+      'Portfolio of Eduardo Castro, full-stack developer interested in backend, product development and data analysis.',
   },
   nav: {
     about: 'About',
@@ -16,9 +16,9 @@ const en = {
   hero: {
     kicker: 'Hi, I’m Taoreta',
     name: 'Eduardo Castro',
-    role: 'Computer Systems Engineering student · IPN ESCOM',
+    role: 'Full-stack developer · Computer Systems Engineering, IPN ESCOM',
     summary:
-      'Computer Systems Engineering student interested in backend development, product development and data analysis. I enjoy solving problems and building efficient, maintainable software. Over a year teaching programming to audiences of very different ages.',
+      'Full-stack developer interested in backend, product development and data analysis. I enjoy solving problems and building efficient, maintainable software.',
     interests: ['Backend', 'Product', 'Data analysis'],
     avatarAlt: 'Profile illustration of a knight',
     cta: {
@@ -37,9 +37,9 @@ const en = {
         period: 'November 2026 – Present',
         tags: ['Ollama', 'Qwen', 'Local AI', 'Architecture', 'Documentation'],
         bullets: [
-          'Lead the technical development, architecture, and transition of AI-powered demos and prototypes into maintainable, production-ready software platforms.',
+          'Contribute to the technical development, architecture, and transition of AI-powered demos and prototypes into maintainable, production-ready software platforms.',
           'Built a demo AI assistant with local models (Ollama, Qwen) that answers queries with validated JSON output, running on an 8 GB GPU.',
-          'Document projects with requirements, use cases, flows and class diagrams.',
+          'Document projects with requirements and specifications geared toward spec-driven development (SDD).',
         ],
       },
       {
@@ -76,7 +76,7 @@ const en = {
       {
         school: 'Instituto Politécnico Nacional — ESCOM',
         degree: 'B.Sc. in Computer Systems Engineering',
-        status: 'Coursework ends January 2027',
+        status: 'Degree completion in progress',
       },
       {
         school: 'IPN — CECyT #9 “Juan de Dios Bátiz”',
@@ -94,7 +94,7 @@ const en = {
         id: 'misty',
         title: 'Misty Design System',
         description:
-          'Technology-agnostic design system that blends light frosted glass (inspired by Windows 7 Aero), subtle elevation (inspired by Material Design) and Arco-style layered translucent color: 10-step OKLCH palettes with alpha fills, borders and tints. W3C DTCG tokens compiled with Style Dictionary, form-associated Web Components built with Lit, an automatic WCAG AA contrast check and a visual lab with live calibration. Published on npm as @misty-ds.',
+          'Technology-agnostic design system that blends light frosted glass (inspired by Windows 7 Aero), subtle elevation (inspired by Material Design) and Arco-style layered translucent color: 10-step OKLCH palettes with alpha fills, borders and tints. W3C DTCG tokens compiled with Style Dictionary, eight Web Components built with Lit (including input, select and dialog) and a backdrop with six scenes, all in light and dark, with automated tests and a WCAG AA contrast check. Published on npm as @misty-ds.',
         highlights: ['Design tokens', 'Web Components (Lit)', 'WCAG AA', 'npm'],
         tech: ['JavaScript', 'HTML', 'CSS', 'Vite'],
         url: 'https://github.com/taoreta-ed/misty',
@@ -131,14 +131,16 @@ const en = {
     },
   },
   certification: {
-    kicker: 'Credentials',
-    title: 'Certification',
-    name: 'Google Cloud Computing Foundations',
-    modules: [
-      'Cloud Computing Fundamentals',
-      'Infrastructure',
-      'Networking & Security',
-      'Data, ML & AI',
+    kicker: 'Certifications',
+    items: [
+      {
+        name: 'Google Cloud Computing Foundations',
+        details: ['Cloud Computing Fundamentals', 'Infrastructure', 'Networking & Security', 'Data, ML & AI'],
+      },
+      {
+        name: 'Claude Code in Action',
+        details: ['Anthropic', 'December 2026'],
+      },
     ],
   },
   languages: {
