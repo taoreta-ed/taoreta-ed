@@ -24,7 +24,7 @@ const Hero = () => {
                         <ul className="mt-5 flex flex-wrap gap-2">
                             {hero.interests.map((interest) => (
                                 <li key={interest}>
-                                    <misty-badge variant="accent">{interest}</misty-badge>
+                                    <misty-badge tone="accent">{interest}</misty-badge>
                                 </li>
                             ))}
                         </ul>

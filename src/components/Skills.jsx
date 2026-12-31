@@ -54,14 +54,20 @@ const Skills = () => {
                 <misty-surface elevation="2" padding="lg">
                     <article>
                         <p className="section-kicker mb-2">{certification.kicker}</p>
-                        <h3 className="flex items-center gap-2 text-lg font-semibold">
-                            <CheckBadgeIcon className="h-5 w-5 text-accent" aria-hidden="true" />
-                            {certification.name}
-                        </h3>
-                        <ul className="mt-4 flex flex-wrap gap-2">
-                            {certification.modules.map((module) => (
-                                <li key={module}>
-                                    <misty-badge variant="success">{module}</misty-badge>
+                        <ul className="space-y-6">
+                            {certification.items.map((item) => (
+                                <li key={item.name}>
+                                    <h3 className="flex items-center gap-2 text-lg font-semibold">
+                                        <CheckBadgeIcon className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+                                        {item.name}
+                                    </h3>
+                                    <ul className="mt-3 flex flex-wrap gap-2">
+                                        {item.details.map((detail) => (
+                                            <li key={detail}>
+                                                <misty-badge tone="success">{detail}</misty-badge>
+                                            </li>
+                                        ))}
+                                    </ul>
                                 </li>
                             ))}
                         </ul>
@@ -76,7 +82,7 @@ const Skills = () => {
                                 <div key={item.name} className="flex items-center justify-between gap-3">
                                     <dt className="font-medium">{item.name}</dt>
                                     <dd>
-                                        <misty-badge variant="accent" appearance="plain" dot>
+                                        <misty-badge tone="accent" variant="plain" dot>
                                             {item.level}
                                         </misty-badge>
                                     </dd>

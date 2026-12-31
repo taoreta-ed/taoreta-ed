@@ -50,15 +50,15 @@ const Navbar = () => {
 
                     <div className="flex items-center gap-1">
                         {!forced && (
-                            <button
-                                type="button"
+                            <misty-button
+                                variant="ghost"
+                                size="sm"
                                 onClick={toggleTheme}
                                 aria-label={themeLabel}
                                 title={themeLabel}
-                                className="btn btn-ghost btn-sm"
                             >
                                 <ThemeIcon className="h-5 w-5" aria-hidden="true" />
-                            </button>
+                            </misty-button>
                         )}
                         <div role="group" aria-label={t.nav.languageLabel} className="flex items-center gap-1">
                             {LANGS.map((code) => (
